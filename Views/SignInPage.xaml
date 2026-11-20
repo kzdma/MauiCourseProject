@@ -3,9 +3,9 @@
     x:Class="MauiCourseProject.Views.SignInPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:views="clr-namespace:MauiCourseProject.Views"
+    xmlns:views="clr-namespace:MauiCourseProject.ViewModels"
     Title="SignInPage"
-    x:DataType="views:SignInPage">
+    x:DataType="views:SignInPageViewModel">
 
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -57,7 +57,7 @@
                     Margin="5,0,0,0"
                     Padding="0"
                     BackgroundColor="Transparent"
-                    Clicked="ToggleButtonClicked"
+                    Command="{Binding ShowPasswordCommand}"
                     FontFamily="MaterialIcons"
                     FontSize="24"
                     HorizontalOptions="End"
@@ -69,21 +69,21 @@
 
         <!--  התחברות  -->
         <Button
+            Command="{Binding SignInCommand}"
             CornerRadius="8"
             FontSize="18"
             HeightRequest="50"
             IsEnabled="{Binding IsSignInButtonEnabled}"
             Text="SignIn"
-            TextColor="White"
-            Clicked="OnSignInButtonClick"/>
+            TextColor="White" />
 
         <!--  שגיאה  -->
         <Label
             FontSize="45"
             HorizontalTextAlignment="Center"
             IsVisible="{Binding LoginMessageIsVisible}"
-            TextColor="{Binding LoginMessageColor}"
-            Text="{Binding LoginMessageText}"/>
+            Text="{Binding LoginMessageText}"
+            TextColor="{Binding LoginMessageColor}" />
 
     </VerticalStackLayout>
 </ContentPage>
