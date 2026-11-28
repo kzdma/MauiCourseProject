@@ -125,7 +125,6 @@ namespace MauiCourseProject.ViewModels
 			ShowPasswordCommand = new Command(ToggleButtonClicked);
 			SignInCommand = new Command(OnSignInButtonClick, CanSignIn);
 		}
-
 		private void ToggleButtonClicked()
 		{
 			if (EntryAsPassword)
@@ -154,7 +153,6 @@ namespace MauiCourseProject.ViewModels
 				LoginMessageColor = Colors.Red;
 			}
 		}
-
 		private bool CanSignIn()
 		{
 			return !(string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(UserPassword));
