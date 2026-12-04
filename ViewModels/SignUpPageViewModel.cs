@@ -1,0 +1,27 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MauiCourseProject.ViewModels
+{
+	public partial class SignUpPageViewModel : ObservableObject //BaseViewModel
+	{
+		[ObservableProperty]
+		private string? _firstName;
+
+		public SignUpPageViewModel() 
+		{
+			
+		}
+
+		[RelayCommand]
+		private void Test()
+		{
+			FirstName = "Test first command";
+		}
+	}
+}

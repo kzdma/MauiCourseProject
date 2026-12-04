@@ -3,7 +3,10 @@
     x:Class="MauiCourseProject.Views.SignUpPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:views="clr-namespace:MauiCourseProject.ViewModels"
+    x:DataType="views:SignUpPageViewModel"
+    Style="{StaticResource MirageGradient}">
 
     <ContentPage.Resources>
         <Style x:Key="InvalidEntryStyle" TargetType="Entry">
@@ -44,8 +47,8 @@
                             FontSize="12"
                             Text="First Name"
                             TextColor="#4B5563" />
-                        <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
-                            <Entry Placeholder="Moshe" />
+                        <Border Style="{StaticResource FormBorder}">
+                            <Entry Placeholder="Moshe" Text="{Binding FirstName}" />
                         </Border>
                     </VerticalStackLayout>
 
@@ -55,7 +58,7 @@
                             FontSize="12"
                             Text="Last Name"
                             TextColor="#4B5563" />
-                        <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                        <Border Style="{StaticResource FormBorder}">
                             <Entry Placeholder="Rabbeinu" />
                         </Border>
                     </VerticalStackLayout>
@@ -68,7 +71,7 @@
                         FontSize="12"
                         Text="Email"
                         TextColor="#4B5563" />
-                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                    <Border Style="{StaticResource FormBorder}">
                         <Entry Keyboard="Email" Placeholder="admin@israel.co.il">
 
                             <Entry.Behaviors>
@@ -88,7 +91,7 @@
                         FontSize="12"
                         Text="Password"
                         TextColor="#4B5563" />
-                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                    <Border Style="{StaticResource FormBorder}">
                         <Entry IsPassword="True" Placeholder="••••••••" />
                     </Border>
                 </VerticalStackLayout>
@@ -100,7 +103,7 @@
                         FontSize="12"
                         Text="Mobile Number"
                         TextColor="#4B5563" />
-                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                    <Border Style="{StaticResource FormBorder}">
                         <Entry Keyboard="Telephone" Placeholder="0525550123" />
                     </Border>
                 </VerticalStackLayout>
@@ -116,13 +119,9 @@
 
                 <!--  7. SignUp Button  -->
                 <Button
-                    Margin="0,8,0,0"
-                    CornerRadius="8"
-                    FontAttributes="Bold"
-                    HeightRequest="48"
-                    IsEnabled="False"
-                    Text="Sign Up"
-                    TextColor="White" />
+                    Command="{Binding TestCommand}"
+                    Style="{StaticResource SubmitButtonStyle}"
+                    Text="Sign Up" />
 
                 <!--  8 & 9. Have an account? + SignIn  -->
                 <HorizontalStackLayout
