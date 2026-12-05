@@ -5,7 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:MauiCourseProject.ViewModels"
     Title="SignInPage"
-    x:DataType="views:SignInPageViewModel">
+    x:DataType="views:SignInPageViewModel"
+    NavigationPage.HasNavigationBar="False">
 
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -67,6 +68,15 @@
             </Grid>
         </Border>
 
+
+        <!--  שגיאה  -->
+        <Label
+            FontSize="45"
+            HorizontalTextAlignment="Center"
+            IsVisible="{Binding LoginMessageIsVisible}"
+            Text="{Binding LoginMessageText}"
+            TextColor="{Binding LoginMessageColor}" />
+
         <!--  התחברות  -->
         <Button
             Command="{Binding SignInCommand}"
@@ -77,13 +87,19 @@
             Text="SignIn"
             TextColor="White" />
 
-        <!--  שגיאה  -->
-        <Label
-            FontSize="45"
-            HorizontalTextAlignment="Center"
-            IsVisible="{Binding LoginMessageIsVisible}"
-            Text="{Binding LoginMessageText}"
-            TextColor="{Binding LoginMessageColor}" />
+        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+            <Label
+                FontSize="16"
+                Text="Don't have an account?"
+                VerticalOptions="Center" />
+            <Button
+                BackgroundColor="Transparent"
+                Command="{Binding GoToSignUpCommand}"
+                FontSize="18"
+                Text="SignUp" />
+
+        </HorizontalStackLayout>
+
 
     </VerticalStackLayout>
 </ContentPage>

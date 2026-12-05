@@ -1,5 +1,6 @@
 ﻿using MauiCourseProject.Helpers;
 using MauiCourseProject.Services;
+using MauiCourseProject.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +13,7 @@ namespace MauiCourseProject.ViewModels
     public class SignInPageViewModel : BaseViewModel
 	{
 		#region Properties
+		private INavigation _navigation;
 		private string _userName;
 		private string _password;
 		private bool _entryAsPassword;
@@ -113,10 +115,12 @@ namespace MauiCourseProject.ViewModels
 
 		public ICommand ShowPasswordCommand { get; }
 		public ICommand SignInCommand { get; }
+		public ICommand GoToSignUpCommand	 { get; }
 		#endregion
 
-		public SignInPageViewModel()
+		public SignInPageViewModel(INavigation navigation)
         {
+			_navigation = navigation;
 			_db = new DBMokup();
 			LoginMessageIsVisible = false;
 			PasswordButtonIcon = FontHelper.OPEN_EYE_ICON;
@@ -124,6 +128,7 @@ namespace MauiCourseProject.ViewModels
 
 			ShowPasswordCommand = new Command(ToggleButtonClicked);
 			SignInCommand = new Command(OnSignInButtonClick, CanSignIn);
+			GoToSignUpCommand = new Command(async () => await _navigation.PushAsync(new SignUpPage()));
 		}
 		private void ToggleButtonClicked()
 		{
