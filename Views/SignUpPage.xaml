@@ -6,6 +6,7 @@
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     xmlns:views="clr-namespace:MauiCourseProject.ViewModels"
     x:DataType="views:SignUpPageViewModel"
+    NavigationPage.HasNavigationBar="False"
     Style="{StaticResource MirageGradient}">
 
     <ContentPage.Resources>
@@ -22,7 +23,7 @@
 
             <!--  1. Circular User Avatar  -->
             <Border
-                Margin="0,0,0,8"
+                Margin="0,40,0,8"
                 HeightRequest="150"
                 HorizontalOptions="Center"
                 Stroke="#10B981"
@@ -48,7 +49,10 @@
                             Text="First Name"
                             TextColor="#4B5563" />
                         <Border Style="{StaticResource FormBorder}">
-                            <Entry Placeholder="Moshe" Text="{Binding FirstName}" />
+                            <Entry
+                                Placeholder="Moshe"
+                                Style="{StaticResource FormEntry}"
+                                Text="{Binding FirstName}" />
                         </Border>
                     </VerticalStackLayout>
 
@@ -59,7 +63,10 @@
                             Text="Last Name"
                             TextColor="#4B5563" />
                         <Border Style="{StaticResource FormBorder}">
-                            <Entry Placeholder="Rabbeinu" />
+                            <Entry
+                                Placeholder="Rabbeinu"
+                                Style="{StaticResource FormEntry}"
+                                Text="{Binding LastName}" />
                         </Border>
                     </VerticalStackLayout>
                 </Grid>
@@ -72,8 +79,11 @@
                         Text="Email"
                         TextColor="#4B5563" />
                     <Border Style="{StaticResource FormBorder}">
-                        <Entry Keyboard="Email" Placeholder="admin@israel.co.il">
-
+                        <Entry
+                            Keyboard="Email"
+                            Placeholder="admin@mail.com"
+                            Style="{StaticResource FormEntry}"
+                            Text="{Binding UserEmail}">
                             <Entry.Behaviors>
                                 <toolkit:EmailValidationBehavior
                                     Flags=" ValidateOnValueChanged "
@@ -92,7 +102,23 @@
                         Text="Password"
                         TextColor="#4B5563" />
                     <Border Style="{StaticResource FormBorder}">
-                        <Entry IsPassword="True" Placeholder="••••••••" />
+                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <Entry
+                                BackgroundColor="Transparent"
+                                IsPassword="{Binding EntryAsPassword}"
+                                Placeholder="Password"
+                                Text="{Binding UserPassword}"
+                                TextColor="Wheat"
+                                VerticalOptions="Center" />
+                            <Button
+                                BackgroundColor="Transparent"
+                                Command="{Binding ShowPasswordCommand}"
+                                FontFamily="MaterialIcons"
+                                FontSize="20"
+                                HorizontalOptions="End"
+                                Text="{Binding PasswordIconCode}"
+                                TextColor="White" />
+                        </Grid>
                     </Border>
                 </VerticalStackLayout>
 
@@ -104,22 +130,35 @@
                         Text="Mobile Number"
                         TextColor="#4B5563" />
                     <Border Style="{StaticResource FormBorder}">
-                        <Entry Keyboard="Telephone" Placeholder="0525550123" />
+                        <Grid ColumnDefinitions="Auto,*" VerticalOptions="Center">
+                            <Picker Margin="10,0,0,0" SelectedIndex="2">
+                                <Picker.Items>
+                                    <x:String>050</x:String>
+                                    <x:String>051</x:String>
+                                    <x:String>052</x:String>
+                                </Picker.Items>
+                            </Picker>
+                            <Entry
+                                Grid.Column="1"
+                                Keyboard="Telephone"
+                                Placeholder="Mobile"
+                                Style="{StaticResource FormEntry}"
+                                Text="{Binding UserMobile}" />
+                        </Grid>
                     </Border>
                 </VerticalStackLayout>
 
                 <!--  10. SignUp Error Message  -->
                 <Label
-                    x:Name="ErrorLabel"
                     FontAttributes="Bold"
                     FontSize="13"
-                    IsVisible="true"
-                    Text="Error: This email is already registered."
+                    IsVisible="{Binding ErrorMessageVisible}"
+                    Text="{Binding ErrorSignUpMessage}"
                     TextColor="#DC2626" />
 
                 <!--  7. SignUp Button  -->
                 <Button
-                    Command="{Binding TestCommand}"
+                    Command="{Binding SignUpCommand}"
                     Style="{StaticResource SubmitButtonStyle}"
                     Text="Sign Up" />
 
@@ -135,11 +174,12 @@
                     <Button
                         Padding="0"
                         BackgroundColor="Transparent"
+                        Command="{Binding GoToSignInCommand}"
                         FontAttributes="Bold"
                         FontSize="14"
                         HeightRequest="30"
                         Text="Sign In"
-                        TextColor="#10B981" />
+                        TextColor="GreenYellow" />
                 </HorizontalStackLayout>
             </VerticalStackLayout>
         </Grid>

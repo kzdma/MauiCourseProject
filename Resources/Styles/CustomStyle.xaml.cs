@@ -1,8 +1,8 @@
 namespace MauiCourseProject.Resources.Styles;
 
-public partial class Dictionary1 : ResourceDictionary
+public partial class CustomStyle : ResourceDictionary
 {
-	public Dictionary1()
+	public CustomStyle()
 	{
 		InitializeComponent();
 	}

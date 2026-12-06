@@ -96,6 +96,7 @@
                 BackgroundColor="Transparent"
                 Command="{Binding GoToSignUpCommand}"
                 FontSize="18"
+                TextColor="DarkBlue"
                 Text="SignUp" />
 
         </HorizontalStackLayout>
